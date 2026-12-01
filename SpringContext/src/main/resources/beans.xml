@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context
+       https://www.springframework.org/schema/context/spring-context.xsd">
+
+           
+	<context:property-placeholder location="application.properties"/>
+    <bean class="com.springcontext.Student" id="st">
+    	<property name="studentId" value="1"></property>
+    	<property name="studentName" value="Pavan"></property>
+    	<property name="marks" value="67"></property>
+    </bean>
+    <bean class="com.springcontext.Student" id="st2">
+    	<constructor-arg value="2"></constructor-arg>
+    	<constructor-arg value="govind"></constructor-arg>
+    	<constructor-arg value="57"></constructor-arg>
+    </bean>
+	 <bean class="com.springcontext.Student" id="st3">
+    	<constructor-arg value="3"></constructor-arg>
+    	<constructor-arg value="gopal"></constructor-arg>
+    	<property name="marks" value="67"></property>
+    </bean>
+    <bean class="com.springcontext.Employee" id="emp">
+    	<property name="empId" value="1"></property>
+    	<property name="empName" value="Pavan"></property>
+    	<property name="empSalary" value="67000"></property>
+    	<property name="skills">
+    		<list>
+    			<value>Java</value>
+    			<value>SQL</value>
+    			<value>JDBC</value>
+    			<value>Hibernate</value>
+    			<value>Spring</value>
+    		</list>
+    	</property>
+    	<property name="education">
+    		<map>
+    			<entry key="ssc" value="90"></entry>
+    			<entry key="inter" value="92"></entry>
+    		</map>
+    	</property>
+    </bean>
+   <!--  <bean class="com.springdependencyinjection.User" id="user" autowire="byType">
+    	<property name="userId" value="123"></property>
+    	<property name="userName" value="pavan"></property>
+    	<property name="address" ref="address"></property>
+    </bean> -->
+   <!--  <bean class="com.springdependencyinjection.User" id="user" autowire="byName">
+    	<property name="userId" value="123"></property>
+    	<property name="userName" value="pavan"></property>
+    </bean> -->
+    <bean class="com.springdependencyinjection.User" id="user">
+    	<constructor-arg name="userId" value="123"></constructor-arg>
+    	<constructor-arg name="userName" value="pavan"> </constructor-arg>
+    	<constructor-arg ref="address"></constructor-arg>
+    	<constructor-arg ref="department"></constructor-arg>
+    </bean>
+    <bean class="com.springdependencyinjection.Address" id="address">
+    	<property name="street" value="sangadigunta"></property>
+    	<property name="pincode" value="522003"></property>
+    	<property name="country" value="India"></property>
+    </bean>
+    <!--  <bean class="com.springdependencyinjection.Address" id="address2">
+    	<property name="street" value="nallacheruvu"></property>
+    	<property name="pincode" value="522003"></property>
+    	<property name="country" value="India"></property>
+    </bean>-->
+    <bean class="com.springdependencyinjection.Department" id="department">
+    	<property name="deptId" value="1"></property>
+    	<property name="deptName" value="MCA"></property>
+    </bean>
+    <bean class="com.springdependencyinjection.Product" id="product">
+    	<property name="productId" value="${productId}"></property>
+    	<property name="productName" value="${productName}"></property>
+    </bean>
+</beans>
