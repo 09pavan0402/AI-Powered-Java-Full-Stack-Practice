@@ -18,5 +18,11 @@ xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http:
 	    <artifactId>spring-context</artifactId>
 	    <version>7.0.9</version>
 	</dependency>
+	
+	<dependency>
+	<groupId>jakarta.annotation</groupId>
+	<artifactId>jakarta.annotation-api</artifactId>
+	<version>3.0.0</version>
+	</dependency>
   </dependencies>
 </project>
