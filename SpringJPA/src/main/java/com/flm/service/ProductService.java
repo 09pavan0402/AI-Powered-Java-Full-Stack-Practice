@@ -1,5 +1,8 @@
 package com.flm.service;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -14,4 +17,24 @@ public class ProductService {
 		Product product=new Product("AC", 50000);
 		productRepository.save(product);
 	}
+	public Product getProductById() {
+		Optional<Product> productOptional = productRepository.findById(1);
+		Product product = productOptional.get();
+		return product;
+	}
+	public List<Product> getAllProducts() {
+		
+		return productRepository.findAll();
+	}
+	public void deleteProduct() {
+		Product product =new Product( null, 0);
+		productRepository.delete(product);
+	}
+	public Product updateProduct() {
+        Product product = productRepository.findById(1).get();
+
+        product.setProductPrice(2000);
+
+        return productRepository.save(product);
+    }
 }

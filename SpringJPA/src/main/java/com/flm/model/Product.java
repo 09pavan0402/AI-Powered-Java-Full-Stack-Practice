@@ -5,10 +5,14 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name="product")
 public class Product {
 	@Id
@@ -21,4 +25,9 @@ public class Product {
 		this.productName = productName;
 		this.productPrice = productPrice;
 	}
+	public void setProductPrice(int productPrice) {
+	    this.productPrice = productPrice;
+	}
+	
+
 }

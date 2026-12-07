@@ -1,9 +1,12 @@
 package com.flm.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.flm.model.Product;
 import com.flm.service.ProductService;
 
 @RestController
@@ -15,4 +18,23 @@ public class ProductController {
 		productService.saveProducts();
 		return "Product Saved";
 	}
+	@GetMapping("/byid")
+	public Product findProductById() {
+		return productService.getProductById();
+	}
+	@GetMapping("/all")
+	public List<Product> findAllProducts(){
+		return productService.getAllProducts();
+	}
+	@GetMapping("/delete")
+	public String delectProduct() {
+		productService.deleteProduct();
+		return "Deleted Product";
+	}
+	@GetMapping("/update")
+	public Product updateProduct() {
+		
+		return productService.updateProduct();
+	}
+	
 }
