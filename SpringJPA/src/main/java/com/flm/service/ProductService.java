@@ -18,9 +18,13 @@ public class ProductService {
 		productRepository.save(product);
 	}
 	public Product getProductById() {
-		Optional<Product> productOptional = productRepository.findById(1);
-		Product product = productOptional.get();
+//		Optional<Product> productOptional = productRepository.findById(1);
+//		Product product = productOptional.get();
+		Product product = productRepository.getProductById(1);
 		return product;
+	}
+	public Product getProductByName() {
+		return productRepository.getProductByName("AC");
 	}
 	public List<Product> getAllProducts() {
 		

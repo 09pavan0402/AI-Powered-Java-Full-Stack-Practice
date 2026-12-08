@@ -36,5 +36,8 @@ public class ProductController {
 		
 		return productService.updateProduct();
 	}
-	
+	@GetMapping("/name")
+	public Product getProductByName() {
+		return productService.getProductByName();
+	}
 }
